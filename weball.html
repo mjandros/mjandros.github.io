@@ -46,6 +46,11 @@
       gap: 24px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
       font-family: var(--display);
       color: #fff;
       font-size: 1.15rem;
@@ -53,7 +58,10 @@
       letter-spacing: .04em;
       text-decoration: none;
       text-transform: uppercase;
+      transition: background-color .2s ease, border-color .2s ease;
     }
+    .brand:hover { border-color: rgb(255 255 255 / 55%); background: rgb(255 255 255 / 10%); }
+    .brand:focus-visible { outline: 3px solid #ff6b7c; outline-offset: 3px; }
     .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
     .nav-links a {
       color: #d9d3e1;
@@ -227,6 +235,10 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
+    .story-section > .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+    }
     .video-frame {
       position: relative;
       overflow: hidden;
@@ -259,7 +271,7 @@
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
     @media (max-width: 440px) {
-      .gallery { grid-template-columns: 1fr; }
+      .gallery, .story-section > .gallery { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -287,6 +299,7 @@
           <span class="tag">Unity</span>
           <span class="tag">C#</span>
           <span class="tag">Arcade</span>
+          <span class="tag">Solo Project</span>
         </div>
       </div>
     </section>
@@ -294,7 +307,7 @@
     <section class="media-section" aria-labelledby="overview-title">
       <div class="wrap">
         <p class="section-number">Overview</p>
-        <p class="section-intro overview-copy">Casual arcade game built in Unity, available now on <a href="https://mjandros.itch.io/we-ball" target="_blank">itch.io</a>.</p>
+        <p class="section-intro overview-copy">Casual arcade game built in Unity, available now on <a href="https://mjandros.itch.io/we-ball" target="_blank">itch.io</a>. I created this game as a solo project featuring music by Conner Adams.</p>
       </div>
     </section>
 

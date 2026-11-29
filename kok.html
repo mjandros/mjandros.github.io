@@ -46,6 +46,11 @@
       gap: 24px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgb(243 237 219 / 28%);
+      border-radius: 999px;
       font-family: var(--display);
       color: #f3eddb;
       font-size: 1.15rem;
@@ -53,7 +58,10 @@
       letter-spacing: .04em;
       text-decoration: none;
       text-transform: uppercase;
+      transition: background-color .2s ease, border-color .2s ease;
     }
+    .brand:hover { border-color: rgb(243 237 219 / 55%); background: rgb(243 237 219 / 10%); }
+    .brand:focus-visible { outline: 3px solid #f3eddb; outline-offset: 3px; }
     .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
     .nav-links a {
       color: #ccc9e7;
@@ -226,6 +234,10 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
+    .story-section > .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+    }
     .video-frame {
       position: relative;
       overflow: hidden;
@@ -258,7 +270,7 @@
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
     @media (max-width: 440px) {
-      .gallery { grid-template-columns: 1fr; }
+      .gallery, .story-section > .gallery { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -287,6 +299,7 @@
           <span class="tag">Godot</span>
           <span class="tag">GDScript</span>
           <span class="tag">RPG</span>
+          <span class="tag">Solo Project</span>
         </div>
       </div>
     </section>
@@ -294,7 +307,7 @@
     <section class="media-section" aria-labelledby="overview-title">
       <div class="wrap">
         <p class="section-number">Overview</p>
-        <p class="section-intro overview-copy">King of Kings is a top-down RPG demo built in Godot using GDScript. I made it in about three months during my freshman year of college, and it can be played for free in your browser on <a href="https://mjandros.itch.io/king-of-kings" target="_blank">itch.io</a>.</p>
+        <p class="section-intro overview-copy">King of Kings is a top-down RPG demo built in Godot using GDScript. I made it in about three months during my freshman year of college, and it can be played for free in your browser on <a href="https://mjandros.itch.io/king-of-kings" target="_blank">itch.io</a>. Music, sound effects, and some art were contributed by Conner Adams.</p>
         <p class="section-intro overview-copy">The idea behind this game was to take a serious topic and give it a humorous twist, then ultimately weave the heavy, emotional side back in when the player least expects it. It is heavily inspired by Earthbound, which used that approach beautifully.</p>
       </div>
     </section>
@@ -302,7 +315,6 @@
     <div class="wrap">
     <section class="media-section" aria-labelledby="video-title">
         <p class="section-number">Trailer</p>
-        <!-- <h2 id="video-title">Gameplay video</h2> -->
         <div class="video-frame">
 <iframe width="560" height="315" src="https://www.youtube.com/embed/mw75ZGgdQUk?si=zETCqRzV93lH4c9r" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>        </div>
       </section>
@@ -357,12 +369,13 @@
         </div>
       </section>
 
-      <section class="story-section reverse">
+      <section class="story-section">
         <div class="story-copy">
           <h2>Story</h2>
           <p>A large portion of the story was planned and written, but the scope demanded that only one scripted scene could make it into the actual gameplay. This is the first scene in the above demo, which follows a recreation of the parable of the wise man and the foolish man.</p>
           <p>It was designed to encourage the player to be patient and keep the peace while also making that route increasingly harder. It is easier to win the battles by attacking, but doing so is also less rewarding.</p>
-          <div class="gallery">
+        </div>
+        <div class="gallery">
           <figure>
             <button class="image-button" type="button" aria-haspopup="dialog">
               <img src="images/FoolishMan.png" alt="Battle with the Foolish Man">

@@ -46,6 +46,11 @@
       gap: 24px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid rgb(243 240 231 / 28%);
+      border-radius: 999px;
       font-family: var(--display);
       color: #f3f0e7;
       font-size: 1.15rem;
@@ -53,7 +58,10 @@
       letter-spacing: .04em;
       text-decoration: none;
       text-transform: uppercase;
+      transition: background-color .2s ease, border-color .2s ease;
     }
+    .brand:hover { border-color: rgb(243 240 231 / 55%); background: rgb(243 240 231 / 10%); }
+    .brand:focus-visible { outline: 3px solid #f3f0e7; outline-offset: 3px; }
     .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
     .nav-links a {
       color: #a4a89e;
@@ -227,6 +235,10 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
+    .story-section > .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+    }
     .video-frame {
       position: relative;
       overflow: hidden;
@@ -258,7 +270,7 @@
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
     @media (max-width: 440px) {
-      .gallery { grid-template-columns: 1fr; }
+      .gallery, .story-section > .gallery { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -287,6 +299,7 @@
           <span class="tag">Unity</span>
           <span class="tag">C#</span>
           <span class="tag">Tower Defense</span>
+          <span class="tag">Solo Project</span>
         </div>
       </div>
     </section>
@@ -294,7 +307,7 @@
     <section class="media-section" aria-labelledby="overview-title">
       <div class="wrap">
         <p class="section-number">Overview</p>
-        <p class="section-intro overview-copy">IFCFB is a narrative-driven tower defense game built in Unity. Play the demo for free in your browser on <a href="https://mjandros.itch.io/ifcfb" target="_blank">itch.io</a>.</p>
+        <p class="section-intro overview-copy">IFCFB is a narrative-driven tower defense game I built by myself in Unity with music and sound effects from Conner Adams. Play the demo for free in your browser on <a href="https://mjandros.itch.io/ifcfb" target="_blank">itch.io</a>.</p>
       </div>
     </section>
 
@@ -325,11 +338,12 @@
         </figure>
       </section>
 
-      <section class="story-section reverse">
+      <section class="story-section">
         <div class="story-copy">
           <h2>Campaign Mode</h2>
           <p>The game features a campaign mode with a story that I am currently writing. It begins with the player being the only one to respond to a blog post from a frog asking for help. The player then teams up with the frog and begins assembling the strongest frogs from around the world (and beyond it) to fight back.</p>
           <p>The humor and lighthearted, cartoonish style make the player vulnerable to moments that force them to reflect on life and, of course, on the physical world around them.</p>
+        </div>
         <div class="gallery">
           <figure>
             <button class="image-button" type="button" aria-haspopup="dialog">
