@@ -26,6 +26,7 @@
       color: var(--ink);
       font: 16px/1.65 var(--body);
     }
+    p, li { color: var(--muted); font: inherit; }
     a { color: inherit; }
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
     .wrap { width: min(1040px, calc(100% - 48px)); margin-inline: auto; }
@@ -132,9 +133,23 @@
       padding: 88px 0;
       border-bottom: 1px solid var(--line);
     }
-    .qte-section { grid-template-columns: minmax(0, 1fr); }
-    .qte-content { display: grid; gap: 24px; }
-    .qte-content > h2 { margin-bottom: 0; }
+    .qte-section {
+      grid-template-areas:
+        "title title"
+        "description image"
+        "warning warning"
+        "video video"
+        "intro intro"
+        "gallery gallery";
+      align-items: start;
+      row-gap: 24px;
+    }
+    .qte-section > h2 { grid-area: title; }
+    .qte-description { grid-area: description; }
+    .qte-section > .story-image { grid-area: image; }
+    .qte-warning { grid-area: warning; margin: 0; }
+    .qte-video { grid-area: video; width: 100%; }
+    .qte-intro { grid-area: intro; margin: 0; }
     .story-section.reverse .story-copy { order: 2; }
     .story-section.reverse .story-image { order: 1; }
     .section-number {
@@ -237,10 +252,12 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
     }
-    .story-section > .gallery {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-content: center;
+    .story-section > .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; }
+    .qte-section > .gallery {
+      grid-area: gallery;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+    .ui-section > .gallery { grid-template-columns: minmax(0, 1fr); align-content: center; }
     .video-frame {
       position: relative;
       overflow: hidden;
@@ -269,11 +286,22 @@
       .nav-links .resume-link { padding: 5px 8px; }
       .story-section { grid-template-columns: 1fr; gap: 24px; padding: 64px 0; }
       .story-section.reverse .story-copy, .story-section.reverse .story-image { order: initial; }
+      .qte-section > .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qte-section {
+        grid-template-areas:
+          "title"
+          "image"
+          "description"
+          "warning"
+          "video"
+          "intro"
+          "gallery";
+      }
       .media-section { padding: 64px 0; }
       .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
     @media (max-width: 440px) {
-      .gallery, .story-section > .gallery { grid-template-columns: 1fr; }
+      .gallery, .story-section > .gallery, .qte-section > .gallery { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -297,7 +325,6 @@
       <div class="wrap hero-content">
         <p class="eyebrow">In-Progress Game</p>
         <h1>Lantern of Souls</h1>
-        <p class="subtitle">Quote</p>
         <div class="project-meta" aria-label="Project details">
           <span class="tag">Unreal Engine</span>
           <span class="tag">C++</span>
@@ -311,7 +338,7 @@
     <section class="media-section" aria-labelledby="overview-title">
       <div class="wrap">
         <p class="section-number">Overview</p>
-        <p class="section-intro overview-copy">Lantern of Souls is a vertical slice of a AAA game that I am working on as a game designer and programmer on a team of about 15 students. It is a horror/stealth game in which the player must guide a soul to safety, protecting it from the corrupted lost souls that want to consume its light. We are working in Unreal Engine using both C++ and Blueprints.</p>
+        <p class="section-intro overview-copy">Lantern of Souls is a vertical slice of a AAA game that I am working on as a game designer and programmer with a team of about 15 students. It is a horror/stealth game in which the player must guide a soul to safety, protecting it from the corrupted lost souls that want to consume its light. We are working in Unreal Engine using both C++ and Blueprints.</p>
         <p class="section-intro overview-copy">Here's what I've done.</p>
       </div>
     </section>
@@ -329,41 +356,37 @@
       </section> -->
 
       <section class="story-section qte-section">
-        <div class="qte-content">
-          <h2>Quick-Time Event</h2>
-          <figure class="story-image">
+        <h2>Quick-Time Event</h2>
+        <figure class="story-image">
+          <button class="image-button" type="button" aria-haspopup="dialog">
+            <img src="images/QTECover.png" alt="A still from one iteration of the quick-time event">
+          </button>
+        </figure>
+        <div class="story-copy qte-description">
+          <p>Since the game relies on slow-brain thinking and outwitting your enemy to survive, we wanted to include a moment where the player had to act on pure instinct. In the game, the player can hide in crevices along the wall. If an enemy has reason to believe they are nearby, it can investigate the crevice, triggering a do-or-die bullet time event.</p>
+          <p>I oversaw the design and implementation of this quick-time event, which saw many iterations and evolved drastically based on playtester feedback. I felt that it could be a strong opportunity to support the core genre of horror, and each iteration of the design has come closer to doing so. Below is my latest redesign, which was well-received and is now awaiting polished animations.</p>
+        </div>
+        <p class="qte-warning">WARNING: Loud audio, jump scare</p>
+        <div class="video-frame qte-video">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/BmKFNC2z3xM?si=iRsP9UJA-vUcsgJ6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p class="qte-intro">Here are some of the earlier designs that led up to this:</p>
+        <div class="gallery">
+          <figure>
             <button class="image-button" type="button" aria-haspopup="dialog">
-              <img src="images/QTECover.png" alt="A still from one iteration of the quick-time event">
+              <img src="images/ScuffedQTE.gif" alt="First iteration of the QTE">
             </button>
           </figure>
-          <div class="story-copy">
-            <p>Since the game relies on slow-brain thinking and outwitting your enemy to survive, we wanted to include a moment where the player had to act on pure instinct. In the game, the player can hide in crevices along the wall. If an enemy has reason to believe they are nearby, it can investigate the crevice, triggering a do-or-die bullet time event.</p>
-            <p>I oversaw the design and implementation of this quick-time event, which saw many iterations and evolved drastically based on playtester feedback. I felt that it could be a strong opportunity to support the core genre of horror, and each iteration of the design has come closer to doing so. Below is my latest redesign, which was well-received and is now awaiting polished animations.</p>
-            <p>WARNING: Loud audio, jump scare</p>
-          </div>
-          <div class="video-frame">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/BmKFNC2z3xM?si=iRsP9UJA-vUcsgJ6" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-          <div class="story-copy">
-            <p>Here are some of the earlier designs that led up to this:</p>
-          </div>
-          <div class="gallery">
-            <figure>
-              <button class="image-button" type="button" aria-haspopup="dialog">
-                <img src="images/ScuffedQTE.gif" alt="First iteration of the QTE">
-              </button>
-            </figure>
-            <figure>
-              <button class="image-button" type="button" aria-haspopup="dialog">
-                <img src="images/LoSQTEHoldS.gif" alt="Second iteration of the QTE">
-              </button>
-            </figure>
-            <figure>
-              <button class="image-button" type="button" aria-haspopup="dialog">
-                <img src="images/LoSQTEArmLerp.gif" alt="Third iteration of the QTE">
-              </button>
-            </figure>
-          </div>
+          <figure>
+            <button class="image-button" type="button" aria-haspopup="dialog">
+              <img src="images/LoSQTEHoldS.gif" alt="Second iteration of the QTE">
+            </button>
+          </figure>
+          <figure>
+            <button class="image-button" type="button" aria-haspopup="dialog">
+              <img src="images/LoSQTEArmLerp.gif" alt="Third iteration of the QTE">
+            </button>
+          </figure>
         </div>
       </section>
 
@@ -380,6 +403,30 @@
             <img src="images/LoSHUDClassDiagram.png" alt="UML class diagram of the HUD and story architecture">
           </button>
         </figure>
+    </section>
+
+    <section class="story-section ui-section">
+        <div class="story-copy">
+          <h2>UI Programming</h2>
+          <p>Naturally, being the UI programmer also involves actual UI programming. This includes logic such as:</p>
+          <ul>
+            <li>Determining which UI elements appear at which times</li>
+            <li>Animating and/or programming linear interpolation of UI for smooth transitions</li>
+            <li>Programming game logic that results from UI interactions (QTE, changes to settings, etc.)</li>
+          </ul>
+        </div>
+        <div class="gallery">
+          <figure>
+            <button class="image-button" type="button" aria-haspopup="dialog">
+              <img src="images/LoSToolTipDemo.gif" alt="In-game tutorial tip">
+            </button>
+          </figure>
+          <figure>
+            <button class="image-button" type="button" aria-haspopup="dialog">
+              <img src="images/LosChargesDistraction.gif" alt="Player ammo UI demonstration">
+            </button>
+          </figure>
+        </div>
     </section>
 
       
