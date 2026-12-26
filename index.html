@@ -188,6 +188,35 @@
     .text-link { color: var(--accent); font-size: .9rem; font-weight: 750; text-decoration: none; }
     .text-link:hover { text-decoration: underline; }
     .about-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+    .about-profile { display: grid; gap: 24px; }
+    .headshot {
+      position: relative;
+      width: min(100%, 200px);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #242b20, #171b16);
+    }
+    .headshot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .headshot-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -.05em;
+    }
+    .headshot img:not([hidden]) + .headshot-placeholder { display: none; }
     .about-copy { max-width: 600px; color: var(--muted); font-size: 1.05rem; }
     .about-copy p:last-child { margin-bottom: 0; }
     .about-card {
@@ -319,8 +348,12 @@
 
     <section class="section" id="about">
       <div class="wrap about-layout">
-        <div>
+        <div class="about-profile">
           <h2>About Me</h2>
+          <div class="headshot">
+            <img src="images/portrait.jpg" alt="Portrait of Max Andros" loading="lazy" onerror="if (!this.dataset.fallback) { this.dataset.fallback = 'true'; this.src = 'images/headshot.png'; } else { this.hidden = true; }">
+            <div class="headshot-placeholder" aria-hidden="true">MA</div>
+          </div>
         </div>
         <div>
           <div class="about-copy">
